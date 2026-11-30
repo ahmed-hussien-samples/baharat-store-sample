@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Baharat mark: an eight-point star built from two rotated squares, like star anise / spice geometry. Solid colour. -->
+  <g fill="#b3400f">
+    <rect x="17" y="17" width="30" height="30" rx="2"/>
+    <rect x="17" y="17" width="30" height="30" rx="2" transform="rotate(45 32 32)"/>
+  </g>
+  <circle cx="32" cy="32" r="7" fill="#faf7f2"/>
+  <circle cx="32" cy="32" r="3.2" fill="#b3400f"/>
+</svg>

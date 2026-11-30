@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans: 'Inter', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: var(--font-sans);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Baharat palette: warm paper light / deep roast dark, terracotta accent. Solid colours only. */
+:root {
+    --radius: 0.625rem;
+    --background: #faf7f2;
+    --foreground: #1f1710;
+    --card: #ffffff;
+    --card-foreground: #1f1710;
+    --popover: #ffffff;
+    --popover-foreground: #1f1710;
+    --primary: #b3400f;
+    --primary-foreground: #fdf8f3;
+    --secondary: #f1e7da;
+    --secondary-foreground: #5b3416;
+    --muted: #f1e7da;
+    --muted-foreground: #71604f;
+    --accent: #f1e7da;
+    --accent-foreground: #5b3416;
+    --destructive: #b42318;
+    --destructive-foreground: #fdf8f3;
+    --border: #e5d9c8;
+    --input: #e5d9c8;
+    --ring: #b3400f;
+}
+.dark {
+    --background: #171009;
+    --foreground: #f3e9dc;
+    --card: #20170e;
+    --card-foreground: #f3e9dc;
+    --popover: #20170e;
+    --popover-foreground: #f3e9dc;
+    --primary: #e07030;
+    --primary-foreground: #1d1208;
+    --secondary: #33251a;
+    --secondary-foreground: #ecd9bf;
+    --muted: #33251a;
+    --muted-foreground: #b39b80;
+    --accent: #33251a;
+    --accent-foreground: #ecd9bf;
+    --destructive: #e35d4f;
+    --destructive-foreground: #1d1208;
+    --border: #3b2c1d;
+    --input: #3b2c1d;
+    --ring: #e07030;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+  [dir="rtl"] body, [dir="rtl"] { font-family: 'IBM Plex Sans Arabic', 'Inter', ui-sans-serif, system-ui, sans-serif; }
+}
