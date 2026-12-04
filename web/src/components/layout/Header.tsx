@@ -17,14 +17,14 @@ export function Header() {
   const toggleTheme = () => { const d = !document.documentElement.classList.contains('dark'); document.documentElement.classList.toggle('dark', d); localStorage.setItem('theme', d ? 'dark' : 'light'); };
   const links = (
     <>
-      <Link to="/" className="hover:text-primary transition-colors">{t('nav.home')}</Link>
-      <Link to="/shop" className="hover:text-primary transition-colors">{t('nav.shop')}</Link>
-      <Link to="/track" className="hover:text-primary transition-colors">{t('nav.track')}</Link>
-      <Link to="/admin" className="hover:text-primary transition-colors">{t('nav.admin')}</Link>
+      <Link to="/" className="hover:text-[#f2a36b] transition-colors">{t('nav.home')}</Link>
+      <Link to="/shop" className="hover:text-[#f2a36b] transition-colors">{t('nav.shop')}</Link>
+      <Link to="/track" className="hover:text-[#f2a36b] transition-colors">{t('nav.track')}</Link>
+      <Link to="/admin" className="hover:text-[#f2a36b] transition-colors">{t('nav.admin')}</Link>
     </>
   );
   return (
-    <header className="sticky top-0 z-40 bg-background/95 backdrop-blur border-b">
+    <header className="sticky top-0 z-40 bg-[#2b1708] text-[#f6e9d8] border-b-4 border-primary [&_button]:text-[#f6e9d8] [&_input]:text-foreground">
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center gap-3">
         <Sheet>
           <SheetTrigger render={<Button variant="ghost" size="icon" className="md:hidden" aria-label="menu" />}><Menu className="h-5 w-5" /></SheetTrigger>
@@ -32,9 +32,9 @@ export function Header() {
             <nav className="flex flex-col gap-4 mt-8 text-lg">{links}</nav>
           </SheetContent>
         </Sheet>
-        <Link to="/" className="flex items-center gap-2 text-primary">
+        <Link to="/" className="flex items-center gap-2 text-[#f2a36b]">
           <Logo size={30} />
-          <span className="font-bold text-lg text-foreground">{store.name[i18n.language === 'ar' ? 'ar' : 'en']}</span>
+          <span className="font-heading text-2xl text-[#f6e9d8]">{store.name[i18n.language === 'ar' ? 'ar' : 'en']}</span>
         </Link>
         <nav className="hidden md:flex items-center gap-5 text-sm font-medium ms-6">{links}</nav>
         <form className="ms-auto hidden sm:block" onSubmit={(e) => { e.preventDefault(); nav('/shop?q=' + encodeURIComponent(q)); }}>
@@ -45,7 +45,7 @@ export function Header() {
           </div>
         </form>
         <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={t('common.theme')}><Sun className="h-5 w-5 dark:hidden" /><Moon className="h-5 w-5 hidden dark:block" /></Button>
-        <Button variant="outline" size="sm" onClick={toggleLang} className="font-semibold">{t('common.language')}</Button>
+        <Button variant="outline" size="sm" onClick={toggleLang} className="font-semibold bg-transparent border-[#f2a36b] hover:bg-[#f2a36b] hover:text-[#2b1708]">{t('common.language')}</Button>
         <Link to="/cart" className="relative" aria-label="cart">
           <Button variant="ghost" size="icon"><ShoppingCart className="h-5 w-5" /></Button>
           {cartCount(items) > 0 && <span className="absolute -top-1 -end-1 bg-primary text-primary-foreground text-[10px] font-bold rounded-full h-5 min-w-5 px-1 flex items-center justify-center">{cartCount(items)}</span>}

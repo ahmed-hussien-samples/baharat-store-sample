@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, PackageCheck, Sprout, Truck } from 'lucide-react';
 import { api } from '@/lib/api';
 import { ProductCard } from '@/components/ProductCard';
-import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+
+const img = (n: string) => `${import.meta.env.BASE_URL}images/products/${n}.jpg`;
+const tiles: Record<string, string> = { blends: 'ras-el-hanout', whole: 'cinnamon-sticks', ground: 'turmeric-powder', peppers: 'aleppo-pepper', premium: 'saffron-threads' };
 
 export default function Home() {
   const { t, i18n } = useTranslation();
@@ -18,61 +19,44 @@ export default function Home() {
       .then(([p, c]) => { setFeatured(p); setCats(c); })
       .finally(() => setLoading(false));
   }, []);
-  const why = [
-    { icon: Sprout, t: t('home.why1t'), d: t('home.why1d') },
-    { icon: PackageCheck, t: t('home.why2t'), d: t('home.why2d') },
-    { icon: Truck, t: t('home.why3t'), d: t('home.why3d') },
-  ];
   return (
     <div>
-      <section className="bg-secondary">
-        <div className="max-w-6xl mx-auto px-4 py-16 sm:py-24 grid md:grid-cols-2 gap-10 items-center">
-          <div className="space-y-6">
-            <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight">{t('hero.title')}</h1>
-            <p className="text-muted-foreground text-lg max-w-md">{t('hero.sub')}</p>
+      <section className="relative bg-[#2b1708] text-[#f6e9d8]">
+        <div className="absolute inset-0 grid grid-cols-4 opacity-45">
+          {['saffron-threads', 'turmeric-powder', 'green-cardamom', 'aleppo-pepper'].map(n => <img key={n} src={img(n)} alt="" className="w-full h-full object-cover" />)}
+        </div>
+        <div className="relative max-w-6xl mx-auto px-4 py-16 sm:py-28">
+          <div className="max-w-xl bg-[#2b1708] border-2 border-[#f2a36b] p-7 sm:p-10 space-y-5">
+            <p className="text-sm tracking-widest uppercase text-[#f2a36b]">{lang === 'ar' ? 'من السوق إلى مطبخك' : 'From the souk to your kitchen'}</p>
+            <h1 className="text-4xl sm:text-5xl leading-tight">{t('hero.title')}</h1>
+            <p className="text-[#e6d3bb]">{t('hero.sub')}</p>
             <div className="flex flex-wrap gap-3">
-              <Button render={<Link to="/shop" />} size="lg" className="shrink-0">{t('hero.cta')}<ArrowRight className="h-4 w-4 ms-1 rtl:-scale-x-100" /></Button>
-              <Button render={<Link to="/shop?category=blends" />} size="lg" variant="outline" className="shrink-0">{t('hero.secondary')}</Button>
+              <Link to="/shop" className="bg-primary text-primary-foreground px-6 py-3 font-semibold rounded-sm">{t('hero.cta')}</Link>
+              <Link to="/shop?category=blends" className="border-2 border-[#f2a36b] text-[#f2a36b] px-6 py-3 font-semibold rounded-sm">{t('hero.secondary')}</Link>
             </div>
-          </div>
-          <div className="rounded-2xl overflow-hidden border shadow-sm aspect-[4/3] bg-muted">
-            <img src={`${import.meta.env.BASE_URL}images/products/ras-el-hanout.jpg`} alt="Spices" className="w-full h-full object-cover" />
           </div>
         </div>
       </section>
-      <section className="max-w-6xl mx-auto px-4 py-14">
-        <div className="flex items-baseline justify-between mb-6">
-          <h2 className="text-2xl font-bold">{t('home.categories')}</h2>
-          <Link to="/shop" className="text-sm text-primary font-medium hover:underline">{t('home.view_all')}</Link>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <section className="max-w-6xl mx-auto px-4 py-12">
+        <h2 className="text-3xl mb-6">{t('home.categories')}</h2>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           {cats.map(c => (
-            <Link key={c.slug} to={'/shop?category=' + c.slug} className="rounded-xl border bg-card p-4 text-center hover:border-primary hover:text-primary transition-colors">
-              <div className="font-semibold">{c[`name_${lang}`]}</div>
-              <div className="text-xs text-muted-foreground mt-1">{t('catalog.results', { count: c.count })}</div>
+            <Link key={c.slug} to={'/shop?category=' + c.slug} className="group relative aspect-[4/5] overflow-hidden rounded-md border-2 border-foreground/80">
+              <img src={img(tiles[c.slug] || 'sumac')} alt="" className="absolute inset-0 w-full h-full object-cover transition-transform group-hover:scale-105" />
+              <div className="absolute inset-x-0 bottom-0 bg-[#2b1708] text-[#f6e9d8] px-3 py-2 font-semibold">{c[`name_${lang}`]} <span className="text-xs opacity-70">({c.count})</span></div>
             </Link>
           ))}
         </div>
       </section>
-      <section className="max-w-6xl mx-auto px-4 pb-14">
-        <div className="flex items-baseline justify-between mb-6">
-          <h2 className="text-2xl font-bold">{t('home.featured')}</h2>
-          <Link to="/shop" className="text-sm text-primary font-medium hover:underline">{t('home.view_all')}</Link>
-        </div>
-        {loading ? (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="aspect-[3/4] rounded-xl" />)}</div>
-        ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">{featured.map(p => <ProductCard key={p.id} p={p} />)}</div>
-        )}
-      </section>
-      <section className="bg-secondary">
-        <div className="max-w-6xl mx-auto px-4 py-14 grid sm:grid-cols-3 gap-8">
-          {why.map((w, i) => (
-            <div key={i} className="flex gap-4">
-              <div className="h-11 w-11 rounded-lg bg-primary text-primary-foreground flex items-center justify-center shrink-0"><w.icon className="h-5 w-5" /></div>
-              <div><h3 className="font-semibold">{w.t}</h3><p className="text-sm text-muted-foreground mt-1">{w.d}</p></div>
-            </div>
-          ))}
+      <section className="bg-secondary border-y-2 border-foreground/20">
+        <div className="max-w-6xl mx-auto px-4 py-12">
+          <h2 className="text-3xl mb-6">{t('home.featured')}</h2>
+          {loading ? (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="aspect-[3/4] rounded-md" />)}</div>
+          ) : (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">{featured.map(p => <ProductCard key={p.id} p={p} />)}</div>
+          )}
+          <p className="text-xs text-muted-foreground mt-8">{lang === 'ar' ? 'متجر تجريبي بمنتجات وهمية.' : 'Sample store with fictional products.'}</p>
         </div>
       </section>
     </div>

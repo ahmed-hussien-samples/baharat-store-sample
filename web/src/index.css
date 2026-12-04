@@ -6,7 +6,7 @@
 
 @theme inline {
     --font-sans: 'Inter', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
-    --font-heading: var(--font-sans);
+    --font-heading: 'Alfa Slab One', 'IBM Plex Sans Arabic', Georgia, serif;
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
@@ -82,3 +82,6 @@
   body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
   [dir="rtl"] body, [dir="rtl"] { font-family: 'IBM Plex Sans Arabic', 'Inter', ui-sans-serif, system-ui, sans-serif; }
 }
+
+h1,h2 { font-family: var(--font-heading); font-weight: 400; letter-spacing: 0; }
+html[dir=rtl] h1, html[dir=rtl] h2 { font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; }

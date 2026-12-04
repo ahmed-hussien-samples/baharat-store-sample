@@ -13,8 +13,8 @@ export function ProductCard({ p }: { p: any }) {
   const lang = i18n.language === 'ar' ? 'ar' : 'en';
   const add = useCart(s => s.add);
   return (
-    <Card className="overflow-hidden group flex flex-col">
-      <Link to={'/product/' + p.slug} className="block relative aspect-[4/3] overflow-hidden bg-muted">
+    <Card className="overflow-hidden group flex flex-col rounded-md border-2 border-foreground/80 shadow-[4px_4px_0_0_var(--primary)]">
+      <Link to={'/product/' + p.slug} className="block relative aspect-square overflow-hidden bg-muted border-b-2 border-foreground/80">
         <img src={p.image} alt={p[`name_${lang}`]} loading="lazy" className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
         {p.compare_at && <Badge className="absolute top-2 start-2 bg-destructive text-destructive-foreground">-{Math.round((1 - p.price / p.compare_at) * 100)}%</Badge>}
         {p.stock <= 0 && <span className="absolute inset-0 bg-background/60 flex items-center justify-center font-semibold">{t('product.out_of_stock')}</span>}
@@ -26,7 +26,7 @@ export function ProductCard({ p }: { p: any }) {
         </div>
         <div className="mt-auto pt-2 flex items-center justify-between gap-2">
           <div>
-            <span className="font-bold">{money(p.price)}</span>
+            <span className="font-bold bg-primary text-primary-foreground px-2 py-0.5 rounded-sm">{money(p.price)}</span>
             {p.compare_at && <span className="text-xs text-muted-foreground line-through ms-2">{money(p.compare_at)}</span>}
           </div>
           <Button size="icon" variant="secondary" disabled={p.stock <= 0} aria-label={t('product.add_to_cart')}
