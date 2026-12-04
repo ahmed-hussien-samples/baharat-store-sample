@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 
 // Static demo build for GitHub Pages: served from /baharat-store-sample/
 export default defineConfig({
-  base: '/baharat-store-sample/',
+  base: process.env.VITE_BASE || '/',
   plugins: [react(), tailwindcss()],
   resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
 })
